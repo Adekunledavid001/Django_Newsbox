@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Register - MySite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow rounded-4">
+      <div class="card-body p-4">
+        
+        <h3 class="text-center text-danger mb-4">Create Account</h3>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+          {% csrf_token %}
+          {{form.as_p}}
+          <div class="mx-auto">
+            <button type="submit" class="btn btn-danger w-75 mx-5">Sign Up</button>
+          </div>
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+          Already have an account? <a href="{% url 'login' %}">Login</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+<br><br><br>
+{% endblock %}
